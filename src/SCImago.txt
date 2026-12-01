@@ -14,3 +14,9 @@ CSV SHA-256: ead12360e11e9ebc2f4eb7280315540d0bfac69897f9f3b722ebe5039c43d523
 The same export is mirrored by bastianaravenaulagos/DATOS_SCIMAGO_REVISTAS and
 flonat/flonat-research (Git blob 6a4e1ea4868698dedf7aabb11c8bb87bedc65ac0).
 See tools/build_sjr.py in the source repository to reproduce the conversion.
+
+The bundled edition is the offline starting point. For newer editions the
+plugin checks https://www.scimagojr.com/journalrank.php?out=xls and falls
+back to the annual CSV exports at
+https://github.com/bastianaravenaulagos/DATOS_SCIMAGO_REVISTAS .
+The year displayed in Zotero comes from the active edition of the index.

@@ -34,4 +34,4 @@ gscc-field-country = 期刊所在国家或地区
 gscc-field-references = 参考文献数（Crossref）
 gscc-field-topic = 主要研究主题（OpenAlex）
 gscc-field-doi = DOI
-gscc-source-note = 引用次数来自 OpenAlex 和 Crossref。期刊分区使用插件内置的 SCImago（SJR）2025 年数据。下方检索设置适用于单独的 Google 学术命令。
+gscc-source-note = 引用次数来自 OpenAlex 和 Crossref。期刊分区每周检查新版 SCImago（SJR）年度数据，离线时使用本地分区表。右侧条目详情显示指标年份。下方设置适用于 Google 学术命令。

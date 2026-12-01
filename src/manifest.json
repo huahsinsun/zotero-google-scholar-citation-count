@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Research Metrics for Zotero",
-  "version": "8.1.0",
+  "version": "8.2.0",
   "description": "Article citations from OpenAlex, Crossref and Google Scholar, with offline SCImago journal rankings.",
   "homepage_url": "https://github.com/justinribeiro/zotero-google-scholar-citation-count",
   "author": "Justin Ribeiro",

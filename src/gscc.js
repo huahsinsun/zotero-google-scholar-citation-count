@@ -11,8 +11,12 @@ var GSCC = (() => {
   let running = true;
   let tail = Promise.resolve();
 
-  function init(snapshot) {
+  function setJournals(snapshot) {
     findJournal = metrics.createJournalIndex(snapshot);
+  }
+
+  function init(snapshot) {
+    setJournals(snapshot);
     running = true;
     cooldown.clear();
     for (const source of ['OpenAlex', 'Crossref']) {
@@ -256,6 +260,7 @@ var GSCC = (() => {
 
   return {
     init,
+    setJournals,
     autoResumeAt,
     view,
     processItems,

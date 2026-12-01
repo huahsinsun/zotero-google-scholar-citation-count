@@ -6,7 +6,7 @@ This fork builds on Justin Ribeiro's **Google Scholar Citation Count for Zotero*
 
 - **Citation counts** come from OpenAlex and Crossref. The item pane shows each source and the date of its last successful lookup. A failed lookup preserves an existing count. A source-reported zero displays as zero.
 - **Automatic updates** check existing and newly imported items in the personal library in batches of up to ten. The scan resumes after a restart and skips counts refreshed in the past seven days. You can disable it in preferences or refresh selected items and collections manually.
-- **Two library columns** show the citation count and the best SJR journal quartile. Subject quartiles and other journal details are available in the item pane. Quartiles work offline using the bundled 2025 SCImago index. [Data source and edition](src/SCImago.txt)
+- **Two library columns** show the citation count and the best SJR journal quartile. Zotero checks weekly for a newer annual SCImago edition. When a new edition is available, existing items show the new quartiles automatically. The item pane shows the active year and subject quartiles. Offline, Zotero uses the last downloaded edition or the bundled 2025 index. [Data sources](src/SCImago.txt)
 - **Google Scholar** remains available from the item menu. When Scholar rate-limits a batch, the plugin switches to the open APIs. Existing Scholar counts in the Extra field remain readable.
 
 Automatic lookups send a DOI or bibliographic search terms to the providers. The plugin stores the results in Zotero's Extra field.
@@ -21,7 +21,7 @@ npm test -- --runInBand
 npm run package
 ```
 
-In Zotero 10, open **Tools → Plugins**, choose **Install Plugin From File** in the gear menu, and select `build/research-metrics-8.1.0.xpi`. This build uses the upstream plugin ID, so installing it replaces the existing plugin.
+In Zotero 10, open **Tools → Plugins**, choose **Install Plugin From File** in the gear menu, and select `build/research-metrics-8.2.0.xpi`. This build uses the upstream plugin ID, so installing it replaces the existing plugin.
 
 <details>
 <summary>Original README for v7.0.0 and earlier releases</summary>

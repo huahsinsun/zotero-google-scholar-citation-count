@@ -6,6 +6,8 @@ let rankYear;
 let registration;
 let active = false;
 let stopBackground;
+let stopJournalUpdates;
+const sectionRefreshers = new Map();
 const menus = [];
 const columns = [];
 let section;
@@ -151,6 +153,8 @@ async function register(win) {
     pluginID,
     header: { l10nID: 'gscc-panel', icon },
     sidenav: { l10nID: 'gscc-panel', icon },
+    onInit: ({ body, refresh }) => sectionRefreshers.set(body, refresh),
+    onDestroy: ({ body }) => sectionRefreshers.delete(body),
     onItemChange: ({ item, setEnabled }) =>
       setEnabled(Boolean(item?.isRegularItem())),
     onRender: renderDetails,
@@ -206,14 +210,21 @@ async function register(win) {
 async function startup(data) {
   plugin = data;
   active = true;
-  for (const file of ['metrics.js', 'scholar.js', 'gscc.js', 'background.js']) {
+  for (const file of ['metrics.js', 'scholar.js', 'gscc.js', 'background.js', 'journalUpdates.js']) {
     Services.scriptloader.loadSubScript(data.rootURI + file);
   }
   engineReady = Zotero.File.getResourceAsync(data.rootURI + 'sjr.json').then(
-    (text) => {
-      const snapshot = JSON.parse(text);
+    async (text) => {
+      const snapshot = await JournalUpdates.load(JSON.parse(text));
+      if (!active) return;
       rankYear = snapshot.year;
       GSCC.init(snapshot);
+      stopJournalUpdates = JournalUpdates.start(rankYear, snapshot.rows.length, async (newer) => {
+        GSCC.setJournals(newer);
+        rankYear = newer.year;
+        Zotero.ItemTreeManager.refreshColumns();
+        await Promise.all([...sectionRefreshers.values()].map(refresh => refresh()));
+      });
     },
   );
   Zotero.PreferencePanes.register({
@@ -237,6 +248,8 @@ function shutdown() {
   active = false;
   GSCC.shutdown();
   stopBackground?.();
+  stopJournalUpdates?.();
+  sectionRefreshers.clear();
   if (section) Zotero.ItemPaneManager.unregisterSection(section);
   for (const id of menus.splice(0))
     if (id) Zotero.MenuManager.unregisterMenu(id);

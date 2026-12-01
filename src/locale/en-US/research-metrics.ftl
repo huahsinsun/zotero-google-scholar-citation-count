@@ -34,4 +34,4 @@ gscc-field-country = Journal country / territory
 gscc-field-references = References (Crossref)
 gscc-field-topic = Primary topic (OpenAlex)
 gscc-field-doi = DOI
-gscc-source-note = Citations come from OpenAlex and Crossref. Journal metrics use the bundled 2025 SCImago (SJR) rankings. The options below apply to the separate Google Scholar command.
+gscc-source-note = Citations come from OpenAlex and Crossref. Journal metrics check weekly for a new SCImago (SJR) edition and remain available offline. The item pane shows the edition year. The options below apply to the separate Google Scholar command.
